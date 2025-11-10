@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-g">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 1. Title Block -->
+    <title>{% block title %}My Portfolio{% endblock %}</title>
+
+    <!-- 2. Linking Static Files (CSS) -->
+    <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
+
+    <!-- 3. Optional: Linking Google Fonts or other external resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- 4. Header and Navigation -->
+    <header>
+        <nav>
+            <a href="{% url 'home' %}" class="nav-brand">My Portfolio</a>
+            <ul>
+                <li><a href="{% url 'home' %}#projects">Projects</a></li>
+                <li><a href="{% url 'home' %}#skills">Skills</a></li>
+                <!-- You can add more links here, like a future blog or contact page -->
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 5. Main Content Block -->
+    <main>
+        {% block content %}
+        <!-- The content from home.html or project_detail.html will be injected here -->
+        {% endblock %}
+    </main>
+
+    <!-- 6. Footer -->
+    <footer>
+        <p>&copy; {% now "Y" %} KIDAN.All Rights Reserved.</p>
+        
+    </footer>
+
+  
+
+</body>
+</html>

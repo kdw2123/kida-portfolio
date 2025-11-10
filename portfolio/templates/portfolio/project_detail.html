@@ -1,0 +1,34 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}{{ project.title }} - Project Details{% endblock %}
+
+{% block content %}
+<section class="container project-detail-section">
+    {% if project %}
+        <h1 class="project-detail-title">{{ project.title }}</h1>
+
+        {% if project.image %}
+            <img src="{{ project.image.url }}" alt="{{ project.title }}" class="project-detail-image">
+        {% endif %}
+
+        <p class="project-detail-description">{{ project.description }}</p>
+        <p class="project-detail-tech"><small><strong>Technologies:</strong> {{ project.technologies }}</small></p>
+
+        <div class="project-detail-links">
+            {% if project.github_link %}
+                <a href="{{ project.github_link }}" class="btn" target="_blank">GitHub Repo</a>
+            {% endif %}
+            {% if project.live_link %}
+                <a href="{{ project.live_link }}" class="btn" target="_blank">Live Demo</a>
+            {% endif %}
+        </div>
+
+        <hr>
+        <p><a href="{% url 'home' %}#projects" class="btn btn-secondary">← Back to Projects</a></p>
+
+    {% else %}
+        <p class="text-center">Project not found.</p>
+    {% endif %}
+</section>
+{% endblock %}

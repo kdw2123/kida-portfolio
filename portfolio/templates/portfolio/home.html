@@ -1,0 +1,70 @@
+{% extends 'portfolio/base.html' %} {# Changed from 'main/base.html' to 'base.html' #}
+{% load static %} {# Need this if you use static files directly in home.html, otherwise base.html's is enough #}
+
+{% block title %}Home - {{ about.name|default:"My Portfolio" }}{% endblock %} {# Added dynamic title #}
+
+{% block content %}
+<!-- Hero Section -->
+{% if about %}
+<section class="hero">
+    <div class="container">
+        {% if about.profile_image %}
+            <img src="{{ about.profile_image.url }}" alt="{{ about.name }}" style="width: 150px; height: 150px; border-radius: 50%; margin-bottom: 1rem;">
+        {% endif %}
+        <h1>{{ about.name }}</h1>
+        <h2>{{ about.title }}</h2>
+        <p style="max-width: 600px; margin: 1rem auto;">{{ about.bio }}</p>
+        {% if about.resume %}
+            <a href="{{ about.resume.url }}" class="btn" download>Download Resume</a>
+        {% endif %}
+        {% if about.github %}
+            <a href="{{ about.github }}" class="btn" target="_blank">GitHub</a>
+        {% endif %}
+        {% if about.linkedin %}
+            <a href="{{ about.linkedin }}" class="btn" target="_blank">LinkedIn</a>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Projects Section -->
+<section id="projects" class="container">
+    <h2>My Projects</h2> {# Removed inline style as it's in CSS now #}
+    <div class="projects">
+        {% for project in projects %}
+        <div class="project-card">
+            {% if project.image %}
+                <img src="{{ project.image.url }}" alt="{{ project.title }}">
+            {% endif %}
+            <div class="project-card-content">
+                <h3>{{ project.title }}</h3>
+                <p>{{ project.description|truncatewords:20 }}</p>
+                <p><small>Tech: {{ project.technologies }}</small></p>
+                <a href="{% url 'project_detail' project.pk %}" class="btn">View Details</a> {# We'll create project_detail later #}
+            </div>
+        </div>
+        {% empty %} {# This block executes if 'projects' is empty #}
+        <p style="text-align: center; grid-column: 1 / -1;">No projects added yet!</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="container">
+    <h2>My Skills</h2> {# Removed inline style as it's in CSS now #}
+    <div class="skills">
+        {% for skill in skills %}
+        <div class="skill-item">
+            <h4>{{ skill.name }}</h4>
+            <div class="skill-bar">
+                {# Fixed the style attribute to use a safe default, as discussed previously #}
+               
+            </div>
+            <small>{{ skill.level|default:0 }}%</small>
+        </div>
+        {% empty %} {# This block executes if 'skills' is empty #}
+        <p style="text-align: center; grid-column: 1 / -1;">No skills added yet!</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
